@@ -1,0 +1,33 @@
+/* Pulsante WhatsApp fluttuante. Neutro: si regola solo con le variabili. */
+:root {
+  --kit-wa-sfondo: #25D366;       /* verde WhatsApp, riconoscibile: non cambiarlo */
+  --kit-wa-icona: #06301A;        /* icona scura: il bianco sul verde ha contrasto ~2:1 */
+  --kit-wa-misura: 58px;
+  --kit-wa-bordo: 16px;
+  --kit-wa-molla: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kit-wa {
+  position: fixed; z-index: 60;
+  right: max(var(--kit-wa-bordo), env(safe-area-inset-right));
+  bottom: max(var(--kit-wa-bordo), env(safe-area-inset-bottom));
+  display: grid; place-items: center;
+  width: var(--kit-wa-misura); height: var(--kit-wa-misura);
+  border-radius: 50%;
+  background: var(--kit-wa-sfondo); color: var(--kit-wa-icona);
+  box-shadow: 0 8px 24px -6px hsl(145 60% 20% / .55), 0 2px 6px hsl(0 0% 0% / .25);
+  transition: transform .3s var(--kit-wa-molla), box-shadow .3s var(--kit-wa-molla), background-color .25s ease;
+  animation: kit-wa-entra .7s var(--kit-wa-molla) .9s both;   /* entra una volta, poi sta fermo */
+}
+.kit-wa svg { width: 30px; height: 30px; }
+.kit-wa:hover { transform: scale(1.06); background-color: #1EBE5B; }
+.kit-wa:active { transform: scale(.94); }
+.kit-wa:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+@keyframes kit-wa-entra { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 768px) { .kit-wa { --kit-wa-misura: 60px; --kit-wa-bordo: 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-wa { animation: none; transition: none; }
+}

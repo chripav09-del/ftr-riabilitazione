@@ -1,0 +1,110 @@
+/* FTR — pagine interne */
+
+.testa-pagina { padding-block: 40px 32px; }
+@media (min-width: 900px) { .testa-pagina { padding-block: 72px 48px; } }
+.testa-pagina p { color: var(--attenuato); max-width: 40rem; margin-top: 16px; font-size: 1.1875rem; }
+.avvertenza {
+  font-size: .9375rem; color: var(--attenuato); background: var(--superficie); border-radius: 12px;
+  padding: 12px 16px; max-width: 46rem; margin-top: 20px;
+}
+
+/* indice a pillole */
+.indice { position: sticky; top: 68px; z-index: 10; background: hsl(42 33% 95% / .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--bordo); }
+.indice ul { position: relative; list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.indice ul::-webkit-scrollbar { display: none; }
+.indice a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+  background: var(--carta); border: 1px solid var(--bordo); color: var(--testo); text-decoration: none; font: 400 .9375rem/1 var(--f-titoli);
+}
+.indice a:hover, .indice a.attivo { border-color: var(--petrolio); color: var(--petrolio); }
+@media (min-width: 900px) { .indice { top: 76px; } }
+
+/* schede terapia */
+.scheda { display: grid; gap: 24px; padding-block: 40px; border-top: 1px solid var(--bordo); scroll-margin-top: 140px; }
+@media (min-width: 900px) { .scheda { grid-template-columns: 300px 1fr; gap: 56px; padding-block: 64px; } }
+.scheda__figura { background: var(--superficie); border-radius: var(--r-foto); aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; }
+.scheda__figura img { width: 100%; height: 100%; object-fit: cover; }
+.scheda__figura svg { width: 38%; color: var(--petrolio); }
+.scheda h2 { margin-bottom: 8px; }
+.scheda__voci { display: grid; gap: 20px; margin-top: 24px; }
+@media (min-width: 700px) { .scheda__voci { grid-template-columns: repeat(3, 1fr); } }
+.scheda__voci h3 { font-size: 1.0625rem; margin-bottom: 6px; color: var(--petrolio); }
+.scheda__voci p { margin: 0; color: var(--attenuato); font-size: 1rem; }
+.scheda__cta { margin-top: 28px; }
+.da-confermare { display: inline-block; font-size: .8125rem; padding: 3px 10px; border-radius: 999px; background: hsl(4 65% 42% / .1); color: var(--errore); margin-left: 8px; vertical-align: middle; font-family: var(--f-testo); font-weight: 700; letter-spacing: 0; text-transform: none; }
+
+/* studio */
+.dottore { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .dottore { grid-template-columns: 380px 1fr; gap: 64px; } }
+.dottore__foto { border-radius: var(--r-foto); overflow: hidden; box-shadow: var(--ombra); max-width: 380px; }
+.dottore__citazione {
+  margin: 28px 0 0; padding-left: 20px; border-left: 3px solid var(--vertebra);
+  font: 300 1.375rem/1.4 var(--f-titoli); color: var(--testo);
+}
+.squadra { position: relative; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+.persona { flex: 0 0 min(72%, 260px); scroll-snap-align: start; background: var(--carta); border-radius: var(--r-card); padding: 24px; box-shadow: 0 1px 0 var(--bordo); }
+.persona__monogramma {
+  width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 16px;
+  background: var(--petrolio); color: #fff; font: 300 1.5rem/1 var(--f-titoli); letter-spacing: .04em;
+}
+.persona h3 { font-size: 1.25rem; }
+.persona p { margin: 6px 0 0; color: var(--attenuato); font-size: 1rem; }
+
+.visita { display: grid; gap: 0; counter-reset: momento; max-width: 46rem; }
+.momento { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding-bottom: 28px; position: relative; }
+.momento::before {
+  content: ""; width: 18px; height: 18px; margin: 6px auto 0; border-radius: 50%; background: var(--vertebra);
+  box-shadow: 0 0 0 6px hsl(92 42% 46% / .2); grid-row: 1;
+}
+.momento::after { content: ""; position: absolute; left: 23px; top: 34px; bottom: 6px; width: 2px; background: repeating-linear-gradient(var(--vertebra) 0 4px, transparent 4px 10px); }
+.momento:last-child::after { display: none; }
+.momento p { margin: 0; font: 300 1.3125rem/1.4 var(--f-titoli); }
+.momento small { display: block; margin-top: 6px; font: 400 1rem/1.5 var(--f-testo); color: var(--attenuato); }
+
+.galleria { position: relative; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+.galleria figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; }
+.galleria img { border-radius: var(--r-foto); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.galleria figcaption { font-size: .9375rem; color: var(--attenuato); margin-top: 8px; }
+
+/* contatti */
+.contatti__griglia { display: grid; gap: 32px; }
+@media (min-width: 900px) { .contatti__griglia { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; } }
+.recapiti { display: grid; gap: 12px; }
+.recapito { display: flex; gap: 14px; align-items: center; padding: 14px 18px; background: var(--carta); border-radius: 16px; text-decoration: none; color: var(--testo); min-height: 64px; box-shadow: 0 1px 0 var(--bordo); transition: transform .3s var(--molla); }
+.recapito:hover { transform: translateX(4px); color: var(--testo); }
+.recapito svg { width: 26px; height: 26px; color: var(--petrolio); flex: none; }
+.recapito span { display: grid; }
+.recapito small { color: var(--attenuato); font-size: .875rem; }
+.recapito strong { font: 500 1.125rem/1.3 var(--f-titoli); }
+
+.modulo { background: var(--carta); border-radius: var(--r-card); padding: 28px 22px; box-shadow: var(--ombra); border-top: 6px solid var(--petrolio); }
+@media (min-width: 900px) { .modulo { padding: 40px; } }
+.kit-form__campo { display: grid; gap: 6px; margin-bottom: 16px; }
+.kit-form__campo label, .kit-form fieldset legend { font: 500 1rem/1.3 var(--f-titoli); }
+.kit-form input:not([type="checkbox"]):not([type="radio"]), .kit-form select {
+  min-height: 52px; padding: 12px 14px; border: 1.5px solid var(--bordo-ctrl); border-radius: var(--r-campo); background: #fff;
+  transition: border-color .2s var(--stato), box-shadow .2s var(--stato);
+}
+.kit-form input:focus-visible, .kit-form select:focus-visible { border-color: var(--petrolio); }
+.kit-form [aria-invalid="true"] { border-color: var(--errore) !important; }
+.kit-form__err { color: var(--errore); font-size: .875rem; }
+.kit-form fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.kit-form fieldset legend { margin-bottom: 8px; }
+.scelte { display: flex; flex-wrap: wrap; gap: 8px; }
+.scelte label { position: relative; }
+.scelte input { position: absolute; opacity: 0; inset: 0; }
+.scelte span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--bordo-ctrl); background: #fff; cursor: pointer; font-size: 1rem; }
+.scelte input:checked + span { background: var(--petrolio); border-color: var(--petrolio); color: #fff; }
+.scelte input:focus-visible + span { outline: 2px solid var(--petrolio); outline-offset: 3px; }
+.kit-form__privacy { grid-template-columns: auto 1fr; align-items: start; column-gap: 10px; }
+.kit-form__privacy input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--petrolio); }
+.kit-form__privacy .kit-form__err { grid-column: 1 / -1; }
+.kit-form__nota { font-size: .9375rem; color: var(--attenuato); }
+.kit-form__invia { width: 100%; }
+
+/* privacy */
+.testo-legale { max-width: 46rem; }
+.testo-legale h2 { font-size: 1.5rem; margin: 36px 0 10px; }
+.contatti__griglia > * { min-width: 0; }
+.recapito strong { overflow-wrap: anywhere; }
+.recapito span { min-width: 0; }

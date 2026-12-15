@@ -1,0 +1,74 @@
+/* ============================================================
+   kit-base.css: solo la parte NEUTRA del kit (footer legale, salta-al-contenuto, pagina 404, focus).
+   Non impone uno stile: tutto passa da variabili --kit-*. Il sito di ogni cliente le SOVRASCRIVE
+   (di norma in :root nel proprio tokens.css, caricato DOPO questo file).
+   Nessun font, nessun colore "di marca" qui dentro: i valori sotto sono solo di emergenza.
+   Se il sito ha gia' un proprio footer e un proprio stile, di questo file si prende solo
+   cio' che serve e il resto si butta.
+   ============================================================ */
+:root {
+  --kit-testo: #1d1d22;
+  --kit-sfondo: #f6f4f0;
+  --kit-muto: #55555e;          /* contrasto >= 4.5:1 sul fondo sopra, ricontrollare se si cambia */
+  --kit-filetto: rgba(0, 0, 0, .14);
+  --kit-focus: #1b5fd1;
+  --kit-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kit-spazio: 16px;
+  --kit-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus visibile su tutto cio' che si tocca */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--kit-focus);
+  outline-offset: 3px;
+}
+
+/* Salta al contenuto: primo elemento del body, visibile solo con la tastiera */
+.kit-salta {
+  position: absolute; left: var(--kit-spazio); top: -100px; z-index: 1000;
+  padding: 10px 14px; background: var(--kit-testo); color: var(--kit-sfondo);
+  transition: top .2s var(--kit-ease);
+}
+.kit-salta:focus { top: var(--kit-spazio); }
+
+/* Footer legale (vedi footer-legale.html) */
+.kit-legale {
+  display: grid; gap: 6px;
+  padding: calc(var(--kit-spazio) * 1.5) var(--kit-spazio);
+  font: 400 .875rem/1.55 var(--kit-font);
+  color: var(--kit-muto);
+  border-top: 1px solid var(--kit-filetto);
+}
+.kit-legale a { color: inherit; text-underline-offset: 3px; }
+.kit-legale a:hover { color: var(--kit-testo); }
+.kit-legale__riga { margin: 0; }
+.kit-legale__riga + .kit-legale__riga { margin-top: 2px; }
+
+/* Pagina 404 */
+.kit-404 {
+  min-height: 100svh; display: grid; place-items: center; text-align: center;
+  padding: calc(var(--kit-spazio) * 2) var(--kit-spazio);
+  background: var(--kit-sfondo); color: var(--kit-testo); font-family: var(--kit-font);
+}
+.kit-404 h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.15; }
+.kit-404 p { margin: 0 auto 24px; max-width: 34em; color: var(--kit-muto); }
+.kit-404__azioni { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.kit-404__azioni a {
+  display: inline-block; padding: 12px 20px; border: 1px solid currentColor; border-radius: 8px;
+  color: var(--kit-testo); text-decoration: none;
+  transition: background-color .25s var(--kit-ease), color .25s var(--kit-ease);
+}
+.kit-404__azioni a:hover { background: var(--kit-testo); color: var(--kit-sfondo); }
+.kit-404__azioni a:active { transform: scale(.98); }
+
+/* Testo solo per lettori di schermo */
+.kit-visivamente-nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Form: solo lo scheletro funzionale, l'aspetto e' del cliente */
+.kit-form__trappola { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.kit-form__err { display: block; min-height: 1.2em; font-size: .875rem; }
+.kit-form__stato:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-salta, .kit-404__azioni a { transition: none; }
+}
