@@ -20,12 +20,29 @@
 @media (min-width: 520px) { .apertura__azioni .btn { width: auto; } }
 
 /* oggetto-firma: foto in ovale + colonna + archi del logo */
-.colonna { position: relative; width: min(100%, 440px); margin-inline: auto; aspect-ratio: 440 / 500; }
+.colonna { position: relative; width: min(100%, 500px); margin-inline: auto; aspect-ratio: 440 / 500; }
 .colonna__foto {
   position: absolute; left: 21%; top: 9%; width: 62%; height: 80%;
   border-radius: 50% 50% 46% 46% / 40% 40% 52% 52%; overflow: hidden; box-shadow: var(--ombra);
 }
 .colonna__foto img { width: 100%; height: 100%; object-fit: cover; }
+/* locandina della nuova sede (immagine che il dottore vuole in evidenza): rettangolo da post, non ovale */
+.colonna__foto--locandina {
+  display: block; border-radius: 18px; transform: rotate(-2deg);
+  box-shadow: 0 24px 48px -18px hsl(196 45% 14% / .45), 0 0 0 1px hsl(196 45% 14% / .06);
+  transition: transform .5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.colonna__foto--locandina img { object-position: top center; }
+.colonna__foto--locandina:hover { transform: rotate(0deg) scale(1.02); box-shadow: 0 32px 60px -20px hsl(196 45% 14% / .5); }
+.colonna__foto--locandina:focus-visible { outline: 3px solid var(--petrolio); outline-offset: 4px; }
+.colonna__bollino {
+  position: absolute; top: 5%; right: 12%; z-index: 2; pointer-events: none; padding: 8px 14px; transform: rotate(-2deg); border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; color: var(--petrolio); font: 600 .8125rem/1 var(--f-titoli); letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 6px 16px -6px hsl(196 45% 14% / .45);
+}
+.colonna__bollino::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--vertebra); }
+@media (prefers-reduced-motion: reduce) { .colonna__foto--locandina, .colonna__foto--locandina:hover { transform: none; } }
 .colonna__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .colonna__arco { transform-box: view-box; transform-origin: 226px 262px; will-change: transform; }
 .colonna__vertebra { transform-box: fill-box; transform-origin: center; will-change: transform; }
