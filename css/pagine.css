@@ -127,3 +127,6 @@
 .contatti__griglia > * { min-width: 0; }
 .recapito strong { overflow-wrap: anywhere; }
 .recapito span { min-width: 0; }
+
+/* il modulo raggiunto dai pulsanti «Prenota»: non finisce sotto la testata */
+#prenota { scroll-margin-top: 96px; }

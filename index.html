@@ -27,12 +27,12 @@
 <link rel="preload" href="fonts/lexend-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-next-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/dottore-studio-480.avif 480w, img/dottore-studio-720.avif 720w" imagesizes="(min-width: 900px) 275px, 54vw" fetchpriority="high">
-<link rel="stylesheet" href="css/kit-base.css?v=12212218">
-<link rel="stylesheet" href="css/base.css?v=12212218">
-<link rel="stylesheet" href="css/wa.css?v=12212218">
-<link rel="stylesheet" href="css/home.css?v=12212218">
+<link rel="stylesheet" href="css/kit-base.css?v=12212230">
+<link rel="stylesheet" href="css/base.css?v=12212230">
+<link rel="stylesheet" href="css/wa.css?v=12212230">
+<link rel="stylesheet" href="css/home.css?v=12212230">
 <script src="js/js-attivo.js"></script>
-<script type="module" src="js/main.js?v=12212218"></script>
+<script type="module" src="js/main.js?v=12212230"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -136,6 +136,7 @@
 <symbol id="ic-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="ic-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+<symbol id="ic-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></g></symbol>
 <symbol id="ic-freccia" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="ic-sx" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="ic-dx" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -161,13 +162,13 @@
   <div class="contenitore">
     <a class="testata__logo" href="index.html" aria-label="FTR Riabilitazione, torna alla home"><img src="img/logo-vero-testata.webp" width="720" height="295" alt="FTR Riabilitazione, studio di fisioterapia"></a>
     <nav class="menu" aria-label="Principale"><a href="trattamenti.html">Trattamenti</a><a href="studio.html">Lo studio</a><a href="contatti.html">Contatti</a></nav>
-    <a class="btn btn--primario testata__prenota" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Prenota</a>
+    <a class="btn btn--primario testata__prenota" href="contatti.html#prenota"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-cal"/></svg>Prenota</a>
     <button class="menu-apri" type="button" aria-expanded="false" aria-controls="menu-telefono"><span class="menu-apri__icona" aria-hidden="true"><span></span><span></span></span><span class="menu-apri__testo">Menu</span></button>
   </div>
 </header>
 <nav class="menu-telefono" id="menu-telefono" aria-label="Menu">
   <a href="index.html" aria-current="page">Home<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-freccia"/></svg></a><a href="trattamenti.html">Trattamenti<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-freccia"/></svg></a><a href="studio.html">Lo studio<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-freccia"/></svg></a><a href="contatti.html">Contatti<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-freccia"/></svg></a>
-  <a class="btn btn--primario" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Prenota la prima visita</a>
+  <a class="btn btn--primario" href="contatti.html#prenota"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-cal"/></svg>Prenota la prima visita</a>
   <p class="menu-telefono__info">Via Pietro Nenni 36, Lanzara, Castel San Giorgio (SA)<br>Mar, gio e ven 8:30-13 e 14:30-20:30<br>Lun e mer 14:30-20:30</p>
 </nav>
 <main id="contenuto">
@@ -180,7 +181,7 @@
       <p class="lead">Capiamo da dove nasce il dolore e costruiamo con te un percorso su misura: terapia manuale, esercizio e terapie strumentali.</p>
       <a class="apertura__fiducia" href="https://www.google.com/maps/place/FTR+Riabilitazione/@40.7738238,14.6715633,17z/data=!4m6!3m5!1s0x133bc7042ce77361:0x35f155ee752b4e79!8m2!3d40.7738238!4d14.6715633" target="_blank" rel="noopener" data-legale="voto"><span class="stelle" aria-hidden="true">★★★★★</span><span><strong>4,8 su Google</strong> · 47 recensioni</span></a>
       <div class="apertura__azioni">
-        <a class="btn btn--primario" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Prenota la prima visita</a>
+        <a class="btn btn--primario" href="contatti.html#prenota"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-cal"/></svg>Prenota la prima visita</a>
         <a class="link-freccia" href="#dove">Dove ti fa male? <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -226,7 +227,7 @@
             <li>Scopri quali terapie usiamo più spesso</li>
             <li>Scrivi su WhatsApp con il messaggio già pronto</li>
           </ul>
-          <a class="btn btn--primario" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Prenota la prima visita</a>
+          <a class="btn btn--primario" href="contatti.html#prenota"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-cal"/></svg>Prenota la prima visita</a>
           <p class="pannello__nota">Ogni percorso parte dalla valutazione: le terapie si scelgono dopo la visita.</p>
         </div>
       </div>
@@ -343,7 +344,7 @@
           <figcaption><span class="stelle" aria-hidden="true">★★★★★</span><span class="kit-visivamente-nascosto">5 stelle su 5</span><strong>Elvira D.</strong><span>su Google · 2 settimane fa</span></figcaption></figure>
     </div>
     <div class="voci__fondo">
-      <a class="btn btn--chiaro" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Prenota la prima visita</a>
+      <a class="btn btn--chiaro" href="contatti.html#prenota"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-cal"/></svg>Prenota la prima visita</a>
       <a class="link-freccia" href="https://www.google.com/maps/place/FTR+Riabilitazione/@40.7738238,14.6715633,17z/data=!4m6!3m5!1s0x133bc7042ce77361:0x35f155ee752b4e79!8m2!3d40.7738238!4d14.6715633" target="_blank" rel="noopener">4,8 su 47 recensioni Google</a>
       <a class="link-freccia" href="https://www.google.com/maps/place//data=!4m3!3m2!1s0x133bc7042ce77361:0x35f155ee752b4e79!12e1" target="_blank" rel="noopener">Scrivi una recensione su Google</a>
     </div>
@@ -371,7 +372,7 @@
           <a class="btn btn--secondario" href="https://www.google.com/maps/search/?api=1&query=FTR+Riabilitazione+Via+Pietro+Nenni+36+Lanzara+Castel+San+Giorgio" target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-pin"/></svg>Apri in Maps</a>
           <a class="btn btn--secondario" href="tel:+393388737228"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-tel"/></svg>338 873 7228</a>
           <a class="btn btn--secondario" href="tel:+393923651989"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-tel"/></svg>392 365 1989</a>
-          <a class="btn btn--primario" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Prenota la prima visita</a>
+          <a class="btn btn--primario" href="contatti.html#prenota"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-cal"/></svg>Prenota la prima visita</a>
         </div>
       </div>
     </div>
@@ -414,9 +415,9 @@
   </div>
 </footer>
 <a class="kit-wa" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a FTR Riabilitazione"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg></a>
-<script type="module" src="js/colonna.js?v=12212218"></script>
-<script type="module" src="js/mappa-corpo.js?v=12212218"></script>
-<script type="module" src="js/carosello.js?v=12212218"></script>
-<script type="module" src="js/orari.js?v=12212218"></script>
+<script type="module" src="js/colonna.js?v=12212230"></script>
+<script type="module" src="js/mappa-corpo.js?v=12212230"></script>
+<script type="module" src="js/carosello.js?v=12212230"></script>
+<script type="module" src="js/orari.js?v=12212230"></script>
 </body>
 </html>
