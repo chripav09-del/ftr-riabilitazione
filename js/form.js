@@ -111,7 +111,7 @@ function calendario(box, quandoCambia) {
 if (form) {
   const mattina = form.querySelector('[name="quando"][value="mattina"]');
   const notaMattina = form.querySelector('[data-nota-mattina]');
-  const primaPossibile = form.querySelector('[data-prima-possibile]');
+  const scelgo = form.querySelector('[name="modo-giorno"][value="scelgo"]');
   const notaGiorno = form.querySelector('[data-giorno-scelto]');
 
   /* lunedì e mercoledì mattina chiuso: «Mattina» non si può scegliere */
@@ -126,19 +126,23 @@ if (form) {
 
   const box = form.querySelector('[data-calendario]');
   const cal = box ? calendario(box, (data) => {
-    if (primaPossibile) primaPossibile.checked = false;
     notaGiorno.textContent = `Hai scelto ${nomeGiorno(data)}.`;
     aggiornaFasce(data);
   }) : null;
-  primaPossibile?.addEventListener('change', () => {
-    if (primaPossibile.checked) {
+  /* il calendario si apre solo con «Scelgo io il giorno» */
+  const mostraCalendario = () => {
+    const apri = Boolean(scelgo?.checked);
+    if (box) box.hidden = !apri;
+    if (!apri) {
       cal?.azzera();
       notaGiorno.textContent = '';
       aggiornaFasce(null);
     } else if (!cal?.scelto) {
-      notaGiorno.textContent = 'Scegli un giorno sul calendario.';
+      notaGiorno.textContent = 'Tocca un giorno sul calendario.';
     }
-  });
+  };
+  form.addEventListener('change', (e) => { if (e.target.name === 'modo-giorno') mostraCalendario(); });
+  if (box && scelgo) box.hidden = !scelgo.checked;
 
   const segna = (campo, msg) => {
     const err = form.querySelector('#' + campo.id + '-err');
@@ -162,8 +166,8 @@ if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!valida()) return;
-    if (cal && primaPossibile && !primaPossibile.checked && !cal.scelto) {
-      notaGiorno.textContent = 'Scegli un giorno sul calendario, oppure «Il prima possibile».';
+    if (cal && scelgo?.checked && !cal.scelto) {
+      notaGiorno.textContent = 'Tocca un giorno sul calendario, oppure scegli «Il prima possibile».';
       cal.fuoco();
       return;
     }

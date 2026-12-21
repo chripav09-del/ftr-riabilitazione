@@ -26,13 +26,13 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/lexend-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-next-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/kit-base.css?v=12212230">
-<link rel="stylesheet" href="css/base.css?v=12212230">
-<link rel="stylesheet" href="css/wa.css?v=12212230">
-<link rel="stylesheet" href="css/home.css?v=12212230">
-<link rel="stylesheet" href="css/pagine.css?v=12212230">
+<link rel="stylesheet" href="css/kit-base.css?v=12212233">
+<link rel="stylesheet" href="css/base.css?v=12212233">
+<link rel="stylesheet" href="css/wa.css?v=12212233">
+<link rel="stylesheet" href="css/home.css?v=12212233">
+<link rel="stylesheet" href="css/pagine.css?v=12212233">
 <script src="js/js-attivo.js"></script>
-<script type="module" src="js/main.js?v=12212230"></script>
+<script type="module" src="js/main.js?v=12212233"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -119,9 +119,10 @@
       <fieldset>
         <legend>Che giorno preferisci?</legend>
         <div class="scelte">
-          <label><input type="checkbox" data-prima-possibile checked><span>Il prima possibile</span></label>
+          <label><input type="radio" name="modo-giorno" value="prima" checked><span>Il prima possibile</span></label>
+          <label><input type="radio" name="modo-giorno" value="scelgo" aria-controls="calendario"><span>Scelgo io il giorno</span></label>
         </div>
-        <div class="calendario" data-calendario>
+        <div class="calendario" id="calendario" data-calendario>
           <!-- senza JavaScript resta il calendario del telefono -->
           <label class="kit-visivamente-nascosto" for="kf-giorno">Giorno preferito</label>
           <input id="kf-giorno" type="date" name="giorno">
@@ -191,7 +192,7 @@
   </div>
 </footer>
 <a class="kit-wa" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a FTR Riabilitazione"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg></a>
-<script type="module" src="js/orari.js?v=12212230"></script>
-<script type="module" src="js/form.js?v=12212230"></script>
+<script type="module" src="js/orari.js?v=12212233"></script>
+<script type="module" src="js/form.js?v=12212233"></script>
 </body>
 </html>
