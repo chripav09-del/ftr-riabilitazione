@@ -169,8 +169,12 @@
 .voci h2 { color: var(--sabbia); }
 .voci .riga-parete::before { background: var(--azzurro); }
 .voci .testa-sezione p { color: hsl(42 33% 95% / .78); }
+/* una recensione al centro, le vicine si intravedono ai lati: si capisce che si scorre */
+.voci { --voce: min(76vw, 560px); }
+.voci .carosello__binario { padding-inline: calc((100% + 2 * var(--margine) - var(--voce)) / 2); scroll-padding-inline: 0; }
+@media (min-width: 1180px) { .voci .carosello__binario { padding-inline: calc((100% - var(--voce)) / 2); } }
 .voce {
-  flex: 0 0 min(86%, 420px); scroll-snap-align: start; padding: 28px 26px; border-radius: var(--r-card);
+  flex: 0 0 var(--voce); margin: 0; scroll-snap-align: center; transition: opacity .4s var(--molla); padding: 28px 26px; border-radius: var(--r-card);
   background: hsl(196 40% 17%); border: 1px solid hsl(197 42% 69% / .18); display: flex; flex-direction: column; gap: 18px;
 }
 .voce blockquote { margin: 0; font: 300 1.25rem/1.45 var(--f-titoli); color: var(--sabbia); }
