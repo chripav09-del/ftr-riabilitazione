@@ -95,6 +95,25 @@
 .scelte input { position: absolute; opacity: 0; inset: 0; }
 .scelte span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--bordo-ctrl); background: #fff; cursor: pointer; font-size: 1rem; }
 .scelte input:checked + span { background: var(--petrolio); border-color: var(--petrolio); color: #fff; }
+.scelte input:disabled + span { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+/* calendario per la richiesta di prenotazione */
+.calendario { margin-top: 12px; max-width: 380px; }
+.calendario__testa { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.calendario__testa strong { font: 500 1.0625rem/1.2 var(--f-titoli); text-transform: capitalize; }
+.calendario__freccia { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--bordo-ctrl); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--testo); transition: background-color .25s, color .25s, opacity .25s; }
+.calendario__freccia:hover:not(:disabled) { background: var(--petrolio); border-color: var(--petrolio); color: #fff; }
+.calendario__freccia:disabled { opacity: .3; cursor: default; }
+.calendario__griglia { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.calendario__sett { text-align: center; font-size: .8125rem; color: var(--attenuato); padding: 4px 0; }
+.calendario__giorno { aspect-ratio: 1; min-height: 40px; border-radius: 12px; border: 1.5px solid transparent; background: #fff; font: inherit; font-weight: 500; color: var(--testo); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.calendario__giorno:hover:not(:disabled) { border-color: var(--petrolio); }
+.calendario__giorno:focus-visible { outline: 2px solid var(--petrolio); outline-offset: 2px; }
+.calendario__giorno[aria-pressed="true"] { background: var(--petrolio); border-color: var(--petrolio); color: #fff; }
+.calendario__giorno:disabled { background: transparent; color: var(--attenuato); opacity: .45; cursor: not-allowed; }
+.calendario__giorno--pomeriggio { position: relative; }
+.calendario__giorno--pomeriggio::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--vertebra); }
+.calendario__legenda { margin: 8px 0 0; font-size: .8125rem; color: var(--attenuato); }
+.calendario__legenda span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--vertebra); margin-right: 6px; vertical-align: middle; }
 .scelte input:focus-visible + span { outline: 2px solid var(--petrolio); outline-offset: 3px; }
 .kit-form__privacy { grid-template-columns: auto 1fr; align-items: start; column-gap: 10px; }
 .kit-form__privacy input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--petrolio); }

@@ -26,13 +26,13 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/lexend-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-next-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/kit-base.css?v=12212217">
-<link rel="stylesheet" href="css/base.css?v=12212217">
-<link rel="stylesheet" href="css/wa.css?v=12212217">
-<link rel="stylesheet" href="css/home.css?v=12212217">
-<link rel="stylesheet" href="css/pagine.css?v=12212217">
+<link rel="stylesheet" href="css/kit-base.css?v=12212227">
+<link rel="stylesheet" href="css/base.css?v=12212227">
+<link rel="stylesheet" href="css/wa.css?v=12212227">
+<link rel="stylesheet" href="css/home.css?v=12212227">
+<link rel="stylesheet" href="css/pagine.css?v=12212227">
 <script src="js/js-attivo.js"></script>
-<script type="module" src="js/main.js?v=12212217"></script>
+<script type="module" src="js/main.js?v=12212227"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -104,7 +104,7 @@
     </div>
     <form class="kit-form modulo" data-kit-form data-modo="whatsapp" data-wa="393388737228" novalidate aria-labelledby="titolo-form">
       <h2 id="titolo-form" style="font-size:1.75rem">Chiedi un appuntamento</h2>
-      <p class="attenuato">Compila e si apre WhatsApp con il messaggio pronto: decidi tu se inviarlo.</p>
+      <p class="attenuato">Scegli il giorno e la fascia che preferisci: si apre WhatsApp con la richiesta pronta, la invii tu. Ti rispondiamo per confermare giorno e orario.</p>
       <div class="kit-form__campo">
         <label for="kf-nome">Nome e cognome</label>
         <input id="kf-nome" name="nome" autocomplete="name" required aria-describedby="kf-nome-err">
@@ -116,12 +116,25 @@
         <span class="kit-form__err" id="kf-telefono-err" aria-live="polite"></span>
       </div>
       <fieldset>
-        <legend>Quando preferisci</legend>
+        <legend>Che giorno preferisci?</legend>
         <div class="scelte">
-          <label><input type="radio" name="quando" value="mattina" checked><span>Mattina</span></label>
-          <label><input type="radio" name="quando" value="pomeriggio"><span>Pomeriggio</span></label>
-          <label><input type="radio" name="quando" value="indifferente"><span>Indifferente</span></label>
+          <label><input type="checkbox" data-prima-possibile checked><span>Il prima possibile</span></label>
         </div>
+        <div class="calendario" data-calendario>
+          <!-- senza JavaScript resta il calendario del telefono -->
+          <label class="kit-visivamente-nascosto" for="kf-giorno">Giorno preferito</label>
+          <input id="kf-giorno" type="date" name="giorno">
+        </div>
+        <p class="kit-form__nota" data-giorno-scelto aria-live="polite"></p>
+      </fieldset>
+      <fieldset>
+        <legend>In che fascia?</legend>
+        <div class="scelte" data-fasce>
+          <label><input type="radio" name="quando" value="mattina"><span>Mattina</span></label>
+          <label><input type="radio" name="quando" value="pomeriggio"><span>Pomeriggio</span></label>
+          <label><input type="radio" name="quando" value="indifferente" checked><span>Indifferente</span></label>
+        </div>
+        <p class="kit-form__nota" data-nota-mattina hidden>Il lunedì e il mercoledì mattina lo studio è chiuso.</p>
       </fieldset>
       <fieldset>
         <legend>È la prima volta da noi?</legend>
@@ -136,7 +149,7 @@
         <label for="privacy">Ho letto l’<a href="privacy.html">informativa privacy</a>.</label>
         <span class="kit-form__err" id="privacy-err" aria-live="polite"></span>
       </div>
-      <button class="btn btn--primario kit-form__invia" type="submit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Apri WhatsApp con il messaggio</button>
+      <button class="btn btn--primario kit-form__invia" type="submit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg>Invia la richiesta su WhatsApp</button>
     </form>
   </div>
 </section>
@@ -177,7 +190,7 @@
   </div>
 </footer>
 <a class="kit-wa" href="https://wa.me/393388737228?text=Buongiorno%2C%20vorrei%20prenotare%20la%20prima%20visita." target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a FTR Riabilitazione"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg></a>
-<script type="module" src="js/orari.js?v=12212217"></script>
-<script type="module" src="js/form.js?v=12212217"></script>
+<script type="module" src="js/orari.js?v=12212227"></script>
+<script type="module" src="js/form.js?v=12212227"></script>
 </body>
 </html>
