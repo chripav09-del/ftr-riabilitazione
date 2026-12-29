@@ -3,7 +3,7 @@ export const WA = '393388737228'; // 338 873 7228
 export const waLink = (testo) => `https://wa.me/${WA}?text=${encodeURIComponent(testo)}`;
 export const MSG_BASE = 'Buongiorno, vorrei prenotare la prima visita.';
 
-/* Orari della sede di Via Pietro Nenni 36, Lanzara (21/12/2026: lunedì e mercoledì mattina chiuso). 0 = domenica. */
+/* Orari della sede di Via Pietro Nenni 38/40, Lanzara (21/12/2026: lunedì e mercoledì mattina chiuso). 0 = domenica. */
 export const ORARI = {
   1: [['14:00', '20:30']],
   2: [['08:30', '13:00'], ['14:00', '20:30']],
